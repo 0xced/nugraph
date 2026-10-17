@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased][Unreleased]
+
+* nugraph now renders meta-packages with the _ghostwhite_ color. Meta-packages are NuGet packages with no contents/assets. They only participate in the build process. In this example, the `PicoXLSX` is a meta-package which only has dependencies on the NanoXLSX packages but no actual dll file at runtime.
+
+```mermaid
+graph LR
+
+classDef root stroke-width:4px
+classDef default fill:aquamarine,stroke:#009061,color:#333333
+classDef meta fill:ghostwhite,stroke:#A1A1A6
+
+NanoXLSX.Formatting --> NanoXLSX.Core
+NanoXLSX.Writer --> NanoXLSX.Core
+PicoXLSX{{PicoXLSX}} --> NanoXLSX.Core
+PicoXLSX --> NanoXLSX.Formatting
+PicoXLSX --> NanoXLSX.Writer
+
+class NanoXLSX.Core default
+class NanoXLSX.Formatting default
+class NanoXLSX.Writer default
+class PicoXLSX root
+class PicoXLSX meta
+```
+
 ## [0.8.0][0.8.0] - 2026-09-24
 
 * Fixed a potential error with future versions of the .NET SDK. This error won't happen again whenever the internal NuGet packages of the .NET SDK are updated to a newer version.
