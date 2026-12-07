@@ -126,6 +126,16 @@ internal sealed class GraphCommand(ProgramEnvironment environment) : AsyncComman
         var targetFramework = settings.Framework ?? projectInfo.TargetFrameworks.First();
         var lockFile = new LockFileFormat().Read(projectInfo.ProjectAssetsFile.FullName);
         var (packages, roots) = lockFile.ReadPackages(targetFramework.GetShortFolderName(), settings.RuntimeIdentifier);
+        if (settings.GraphIgnore.FirstOrDefault() == GraphCommandSettings.DefaultIgnoredPackages)
+        {
+            // Update the Meta-packages section of README.md if you change this list, and update the description of the --ignore option in GraphCommandSettings.cs
+            settings.GraphIgnore = [
+                "Microsoft.NETCore.Platforms",
+                "Microsoft.NETCore.Targets",
+                "Microsoft.NETFramework.ReferenceAssemblies",
+                "NETStandard.Library",
+            ];
+        }
         var dependencyGraph = new DependencyGraph(packages, roots, ignores: settings.GraphIgnore);
         if (!settings.NoLinks)
         {

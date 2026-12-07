@@ -28,6 +28,14 @@ class PicoXLSX root
 class PicoXLSX meta
 ```
 
+By default, the following meta-packages are ignored in the dependency graph because they generate a lot of noise and are not useful for understanding the actual dependencies:
+* Microsoft.NETCore.Platforms
+* Microsoft.NETCore.Targets
+* Microsoft.NETFramework.ReferenceAssemblies
+* NETStandard.Library
+
+To show them in the dependency graph, use this option: `--ignore ""` (i.e. an empty string).
+
 ## [0.8.0][0.8.0] - 2026-09-24
 
 * Fixed a potential error with future versions of the .NET SDK. This error won't happen again whenever the internal NuGet packages of the .NET SDK are updated to a newer version.

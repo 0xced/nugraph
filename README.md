@@ -131,6 +131,38 @@ When a node is selected in Graphviz Interactive Preview, all the connected nodes
 > [!NOTE]
 > Package references are rendered in green and project references are rendered in blue. The hexagon-shaped boxes represent the roots of the graph, i.e., the explicit package or project references in the project file.
 
+### Meta-packages
+
+Starting with version 0.9.0, nugraph renders meta-packages with the _ghostwhite_ color. Meta-packages are NuGet packages with no contents/assets. They only participate in the build process. In this example, the `PicoXLSX` is a meta-package which only has dependencies on the NanoXLSX packages but no actual dll file at runtime.
+
+```mermaid
+graph LR
+
+classDef root stroke-width:4px
+classDef default fill:aquamarine,stroke:#009061,color:#333333
+classDef meta fill:ghostwhite,stroke:#A1A1A6
+
+NanoXLSX.Formatting --> NanoXLSX.Core
+NanoXLSX.Writer --> NanoXLSX.Core
+PicoXLSX{{PicoXLSX}} --> NanoXLSX.Core
+PicoXLSX --> NanoXLSX.Formatting
+PicoXLSX --> NanoXLSX.Writer
+
+class NanoXLSX.Core default
+class NanoXLSX.Formatting default
+class NanoXLSX.Writer default
+class PicoXLSX root
+class PicoXLSX meta
+```
+
+By default, the following meta-packages are ignored in the dependency graph because they generate a lot of noise and are not useful for understanding the actual dependencies:
+* Microsoft.NETCore.Platforms
+* Microsoft.NETCore.Targets
+* Microsoft.NETFramework.ReferenceAssemblies
+* NETStandard.Library
+
+To show them in the dependency graph, use this option: `--ignore ""` (i.e. an empty string).
+
 ### Output
 
 To write the dependency graph to a file, use the `-o` or `--output` options. If the output file name ends with either `.mmd` or `.mermaid` a [Mermaid](https://mermaid.js.org) file will be written.
