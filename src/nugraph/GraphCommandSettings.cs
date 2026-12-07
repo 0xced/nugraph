@@ -29,6 +29,8 @@ internal sealed class GraphCommandSettings : CommandSettings
 {
     public const string DefaultTitle = "Dependency graph of [SOURCE]";
 
+    public const string DefaultIgnoredPackages = ".NET meta-packages";
+
     [CommandArgument(0, "[SOURCE]")]
     [Description("The source of the graph\n" +
                  "Can be either\n" +
@@ -98,8 +100,10 @@ internal sealed class GraphCommandSettings : CommandSettings
     public bool GraphIncludeVersions { get; init; }
 
     [CommandOption("-i|--ignore <PACKAGE>")]
-    [Description("Packages to ignore in the dependency graph, may be used multiple times and supports * wildcards, e.g. [b]--ignore \"System.*\"[/]")]
-    public string[] GraphIgnore { get; init; } = [];
+    [Description("Packages to ignore in the dependency graph, may be used multiple times and supports * wildcards, e.g. [b]--ignore \"System.*\"[/]\n" +
+                 $"See https://github.com/0xced/nugraph#meta-packages for the exhaustive list of ignored [b]{DefaultIgnoredPackages}[/] by default")]
+    [DefaultValue(new[]{ DefaultIgnoredPackages })]
+    public string[] GraphIgnore { get; set; } = [];
 
     [CommandOption("-k|--no-links")]
     [Description("Remove clickable links from the the dependency graph\n" +

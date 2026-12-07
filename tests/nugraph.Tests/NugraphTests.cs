@@ -143,17 +143,9 @@ public abstract class NugraphTests(Nugraph nugraph)
                                
                                Microsoft.IdentityModel.Clients.ActiveDirectory{{Microsoft.IdentityModel.Clients.ActiveDirectory}} --> System.Net.Http
                                Microsoft.IdentityModel.Clients.ActiveDirectory --> System.Private.Uri
-                               Microsoft.NETFramework.ReferenceAssemblies{{Microsoft.NETFramework.ReferenceAssemblies}} --> Microsoft.NETFramework.ReferenceAssemblies.net45
-                               System.Private.Uri --> Microsoft.NETCore.Platforms
-                               System.Private.Uri --> Microsoft.NETCore.Targets
                                
                                class Microsoft.IdentityModel.Clients.ActiveDirectory root
                                class Microsoft.IdentityModel.Clients.ActiveDirectory default
-                               class Microsoft.NETCore.Platforms meta
-                               class Microsoft.NETCore.Targets meta
-                               class Microsoft.NETFramework.ReferenceAssemblies root
-                               class Microsoft.NETFramework.ReferenceAssemblies meta
-                               class Microsoft.NETFramework.ReferenceAssemblies.net45 meta
                                class System.Net.Http meta
                                class System.Private.Uri meta
                                """);
