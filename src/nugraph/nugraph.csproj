@@ -42,10 +42,6 @@
     <None Update="packages.lock.json" Visible="false" />
   </ItemGroup>
 
-  <PropertyGroup>
-    <DisableMSBuildAssemblyCopyCheck>true</DisableMSBuildAssemblyCopyCheck>
-  </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Include="CliWrap" Version="3.10.5" />
     <PackageReference Include="Espresso3389.HttpStream" Version="2.0.76" />
