@@ -49,12 +49,12 @@
       },
       "Spectre.Console": {
         "type": "Direct",
-        "requested": "[0.57.3-alpha.0.54, )",
-        "resolved": "0.57.3-alpha.0.54",
-        "contentHash": "/aTTsytmSWHL2dOPAvYC5TKWrNDvAkStNROrOwz6BXNwcpZgQ/2iOWUZffRKD3eRwY0HNI5h3a//Z8etkM+q/w==",
+        "requested": "[0.57.3-alpha.0.58, )",
+        "resolved": "0.57.3-alpha.0.58",
+        "contentHash": "UupEpVMAFCdpghfZVGSshKHSeRsvcB+70YnE6Lcxh/oJG5x9rgOwC/uUKBL5RU0CpmGhy6VHL0BBWwee+91uJQ==",
         "dependencies": {
           "Microsoft.Bcl.TimeProvider": "11.0.0",
-          "Spectre.Console.Ansi": "0.57.3-alpha.0.54",
+          "Spectre.Console.Ansi": "0.57.3-alpha.0.58",
           "System.Memory": "4.6.3"
         }
       },
@@ -158,8 +158,8 @@
       },
       "Spectre.Console.Ansi": {
         "type": "Transitive",
-        "resolved": "0.57.3-alpha.0.54",
-        "contentHash": "1PltNIJgoiZaKYKEyjFRECOVxW4IceliPEqvOcowsaG87LjPtD/ChnSnSrPMLXZUyPCYc/RTosoTjwb86vGRiA=="
+        "resolved": "0.57.3-alpha.0.58",
+        "contentHash": "y6XyioczwxIyNwqgz4uV/igOVJQOLBZ40HdK/hRZFfX/8eWuMFwC4ZdAmMDjQPWCucxK+nXNWRyZGj+6CYSK5Q=="
       },
       "System.Memory": {
         "type": "Transitive",
