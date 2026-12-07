@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -76,10 +77,21 @@ internal static partial class DotnetCli
                 }
             })
             .WithWorkingDirectory(source is FileInfo { DirectoryName: not null } file ? file.DirectoryName : Path.GetDirectoryName(typeof(Program).Assembly.Location) ?? Path.GetTempPath())
-            .WithEnvironmentVariables(env => env
-                .Set("DOTNET_NOLOGO", "1")
-                .Set("DOTNET_CLI_UI_LANGUAGE", "en")
-            )
+            .WithEnvironmentVariables(env =>
+            {
+                env.Set(new Dictionary<string, string?>
+                {
+                    ["DOTNET_NOLOGO"] = "1",
+                    ["DOTNET_CLI_UI_LANGUAGE"] = "en",
+                });
+
+                // MSBuild* environment variables are cleared, otherwise the SDK will be resolved from the current SDK instead of the one specified in global.json
+                var environmentVariableKeys = Environment.GetEnvironmentVariables().Cast<DictionaryEntry>().Select(e => e.Key).OfType<string>();
+                foreach (var msBuildVariable in environmentVariableKeys.Where(e => e.StartsWith("MSBuild", StringComparison.OrdinalIgnoreCase)))
+                {
+                    env.Set(msBuildVariable, null);
+                }
+            })
             .WithValidation(CommandResultValidation.None)
             .WithStandardOutputPipe(PipeTarget.Merge(jsonPipe, PipeTarget.ToStringBuilder(stdout), logPipe))
             .WithStandardErrorPipe(PipeTarget.Merge(PipeTarget.ToStringBuilder(stderr), logPipe));
