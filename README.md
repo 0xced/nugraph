@@ -11,6 +11,8 @@ nugraph Microsoft.Extensions.Logging.Console
 ```mermaid
 ---
 title: Dependency graph of Microsoft.Extensions.Logging.Console 9.0.6 (net8.0)
+config:
+  layout: dagre
 ---
 
 graph LR
