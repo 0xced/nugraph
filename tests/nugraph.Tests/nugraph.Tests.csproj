@@ -7,6 +7,7 @@
     <DeterministicSourcePaths>false</DeterministicSourcePaths>
     <!-- TestingPlatformDotnetTestSupport is ignored with the .NET 10 SDK but is required for older SDKs -->
     <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
   </PropertyGroup>
 
   <PropertyGroup Condition="$(ContinuousIntegrationBuild) == 'true'">

@@ -47,6 +47,17 @@
         "resolved": "3.0.271",
         "contentHash": "I7e5kx5prSV99g+rM/xO5KMhwBQL/b+NlUY76RhbutXJ0tgiuMoqgOFnlTHOxCLrlKmwaMzp3VI8oz05PSlcIA=="
       },
+      "Spectre.Console": {
+        "type": "Direct",
+        "requested": "[0.57.3-alpha.0.54, )",
+        "resolved": "0.57.3-alpha.0.54",
+        "contentHash": "/aTTsytmSWHL2dOPAvYC5TKWrNDvAkStNROrOwz6BXNwcpZgQ/2iOWUZffRKD3eRwY0HNI5h3a//Z8etkM+q/w==",
+        "dependencies": {
+          "Microsoft.Bcl.TimeProvider": "11.0.0",
+          "Spectre.Console.Ansi": "0.57.3-alpha.0.54",
+          "System.Memory": "4.6.3"
+        }
+      },
       "Spectre.Console.Analyzer": {
         "type": "Direct",
         "requested": "[1.0.0, )",
@@ -60,6 +71,19 @@
         "contentHash": "EAiwpJXAAvhyyzH6hljVo7z19ahG7WM+zViKEHtUagyPymYfJrsainXDOHzUakBHj6VYEpuaqPAShgqvs1N9aQ==",
         "dependencies": {
           "Spectre.Console": "0.57.2"
+        }
+      },
+      "Microsoft.Bcl.AsyncInterfaces": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "Uw3pD0oeX6kNS+pa8U9VaqUh3tcdQeY/cUILF89zDLeYgvfat0pzIi9kjK1nkA9u+3R7ZtAY9GsU1cgqVS+u4A=="
+      },
+      "Microsoft.Bcl.TimeProvider": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "DEP/Dr6xiUv+hlFIdrbwYWdwVJ25D8IRZ7P7pLd+LgziWvfzLbPHvQn4UvB3CmaEVxpJuP/bNu4gLe5s9T4RXg==",
+        "dependencies": {
+          "Microsoft.Bcl.AsyncInterfaces": "11.0.0"
         }
       },
       "Newtonsoft.Json": {
@@ -132,18 +156,15 @@
         "resolved": "7.9.0",
         "contentHash": "r4sZuVpVqwSBLe4qYDrnpScqdyctlRXg0HSF5OoCGkeBc8b+o8BBYHuI/u1RoWYX78PbieijU13TBt71/Xf3lw=="
       },
-      "Spectre.Console": {
-        "type": "Transitive",
-        "resolved": "0.57.2",
-        "contentHash": "wzsB+P9i6F9G+cFOJxRotCiQWNSzZVAMxi8YMiHlGXXU1JLMXGp7zSSqBMmROZS2bzpK5jk+Saa7Evp8HwqhKg==",
-        "dependencies": {
-          "Spectre.Console.Ansi": "0.57.2"
-        }
-      },
       "Spectre.Console.Ansi": {
         "type": "Transitive",
-        "resolved": "0.57.2",
-        "contentHash": "Y1+u73shwP+JYHmrkdN6bSt2kaGBEAafhi2nrecczbXdFRey+k7J/WF9YPfcB0rqivv2S8fmif6FSBq9m/AFvw=="
+        "resolved": "0.57.3-alpha.0.54",
+        "contentHash": "1PltNIJgoiZaKYKEyjFRECOVxW4IceliPEqvOcowsaG87LjPtD/ChnSnSrPMLXZUyPCYc/RTosoTjwb86vGRiA=="
+      },
+      "System.Memory": {
+        "type": "Transitive",
+        "resolved": "4.6.3",
+        "contentHash": "qdcDOgnFZY40+Q9876JUHnlHu7bosOHX8XISRoH94fwk6hgaeQGSgfZd8srWRZNt5bV9ZW2TljcegDNxsf+96A=="
       },
       "System.Security.Cryptography.Pkcs": {
         "type": "Transitive",
