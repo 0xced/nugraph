@@ -2,16 +2,16 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <Description>Converts mermaid code blocks to images in markdown files for nuget.org README compatibility. Required as long as https://github.com/NuGet/NuGetGallery/issues/8942 is open.</Description>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Markdig" Version="1.4.0" />
+    <PackageReference Include="Markdig" Version="1.6.0" />
     <PackageReference Include="MinVer" Version="8.0.0" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.Bcl.Memory" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Bcl.Memory" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
