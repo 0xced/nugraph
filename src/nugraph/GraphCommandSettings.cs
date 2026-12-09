@@ -151,7 +151,7 @@ internal sealed class GraphCommandSettings : CommandSettings
         }
 
         Service = GetOnlineService(Format);
-        if (!Enum.IsDefined(typeof(OnlineService), Service))
+        if (!Enum.IsDefined(Service))
         {
             return ValidationResult.Error($"{Format} is not a supported format. Valid values are mmd, mermaid, dot, gv and graphviz.");
         }
