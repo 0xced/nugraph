@@ -49,12 +49,14 @@ internal static partial class DotnetCli
     {
         var stdout = new StringBuilder();
         var stderr = new StringBuilder();
-        var logPipe = PipeTarget.ToDelegate(logger.LogDebug);
+        var stdoutLogPipe = PipeTarget.ToDelegate(logger.LogDebug);
+        var stderrLogPipe = PipeTarget.ToDelegate(logger.LogWarning);
         var dotnet = Cli.Wrap("dotnet")
             .WithArguments(args =>
             {
                 args.Add("restore");
                 args.Add(source.FullName);
+                args.Add("-p:TreatWarningsAsErrors=false");
 
                 // !!! --getProperty and --getItem require a recent .NET SDK (see https://github.com/dotnet/msbuild/issues/3911)
                 if (typeof(T) == typeof(RestoreResult))
@@ -93,8 +95,8 @@ internal static partial class DotnetCli
                 }
             })
             .WithValidation(CommandResultValidation.None)
-            .WithStandardOutputPipe(PipeTarget.Merge(jsonPipe, PipeTarget.ToStringBuilder(stdout), logPipe))
-            .WithStandardErrorPipe(PipeTarget.Merge(PipeTarget.ToStringBuilder(stderr), logPipe));
+            .WithStandardOutputPipe(PipeTarget.Merge(jsonPipe, PipeTarget.ToStringBuilder(stdout), stdoutLogPipe))
+            .WithStandardErrorPipe(PipeTarget.Merge(PipeTarget.ToStringBuilder(stderr), stderrLogPipe));
 
         logger.LogVerbose($"Working directory: {dotnet.WorkingDirPath}");
         logger.LogVerbose(dotnet.ToString());

@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased][Unreleased]
 
+* Vulnerability warnings don't cause nugraph to fail anymore when projects define `TreatWarningsAsErrors` as `true`.
 * nugraph now renders meta-packages with the _ghostwhite_ color. Meta-packages are NuGet packages with no contents/assets. They only participate in the build process. In this example, the `PicoXLSX` is a meta-package which only has dependencies on the NanoXLSX packages but no actual dll file at runtime.
 
 ```mermaid

@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Vulnerable version + TreatWarningsAsErrors = restore/build failure with error NU1903
+         Warning As Error: Package 'Microsoft.AspNetCore.WebUtilities' 10.0.14 has a known high severity vulnerability, https://github.com/advisories/GHSA-x33c-w48q-qrgc -->
+    <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="10.0.14" />
+  </ItemGroup>
+
+</Project>
