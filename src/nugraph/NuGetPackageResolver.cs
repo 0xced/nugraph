@@ -78,7 +78,7 @@ internal sealed class NuGetPackageResolver
         if (packageSourceMapping.IsEnabled)
         {
             var sourceNames = packageSourceMapping.GetConfiguredPackageSources(package.Id);
-            return _packageSources.Where(e => sourceNames.Contains(e.Name)).ToList();
+            return [.. _packageSources.Where(e => sourceNames.Contains(e.Name))];
         }
 
         return _packageSources;

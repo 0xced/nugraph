@@ -65,7 +65,7 @@ public class Program(ProgramEnvironment environment)
                 {
                     case OperationCanceledException when cancellationTokenSource.IsCancellationRequested:
                         return config.Settings.CancellationExitCode;
-                    case Exception when ExceptionTransformer.GetError(exception) is { } error:
+                    case not null when ExceptionTransformer.GetError(exception) is { } error:
                         consoleErr.Write(error.Pretty);
                         if (error.ExitCode.HasValue)
                         {

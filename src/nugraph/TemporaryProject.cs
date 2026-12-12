@@ -47,6 +47,7 @@ public sealed class TemporaryProject : IDisposable
         if (package != null)
         {
             project.Add(new XElement("ItemGroup",
+                // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract -- can be null according to the documentation
                 new XElement("PackageReference", new XAttribute("Include", package.Id), new XAttribute("Version", package.Version?.ToString() ?? "*"))));
         }
 

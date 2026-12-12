@@ -16,6 +16,7 @@ namespace nugraph;
 [SuppressMessage("ReSharper", "InconsistentNaming", Justification = "Better fit for command line options")]
 public enum UrlAction
 {
+    // ReSharper disable once UnusedMember.Global -- can be used for the --url option
     none = 0,
     open = 1 << 0,
     print = 1 << 1,

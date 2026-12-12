@@ -97,14 +97,14 @@ internal sealed class GraphCommand(ProgramEnvironment environment) : AsyncComman
         await stdOut.WriteLineAsync();
 
         await stdOut.WriteLineAsync("attributes:");
-        foreach (var attribute in typeof(Program).Assembly.GetCustomAttributesData().OrderBy(a => a.AttributeType.Name))
+        foreach (var attribute in typeof(Program).Assembly.GetCustomAttributesData().OrderBy(a => a.AttributeType.Name, StringComparer.OrdinalIgnoreCase))
         {
             await stdOut.WriteLineAsync($" {attribute}");
         }
         await stdOut.WriteLineAsync();
 
         await stdOut.WriteLineAsync("assemblies:");
-        foreach (var assembly in typeof(Program).Assembly.LoadReferencedAssemblies().OrderBy(a => a.GetName().Name))
+        foreach (var assembly in typeof(Program).Assembly.LoadReferencedAssemblies().OrderBy(a => a.GetName().Name, StringComparer.OrdinalIgnoreCase))
         {
             await stdOut.WriteLineAsync($" {assembly}: {assembly.Location.Replace(userProfile, userProfileReplacement)}");
         }
