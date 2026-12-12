@@ -5,6 +5,9 @@ on: push
 env:
   ContinuousIntegrationBuild: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
+  # Disable MSBuild server in order to prevent these additional logs on stderr which make some tests fail
+  # > MSBuild server unavailable: could not connect to the server within the timeout window; the server may have failed to start. Falling back to an in-process build.
+  DOTNET_CLI_USE_MSBUILD_SERVER: false
   DOTNET_NOLOGO: true
   DOTNET_SYSTEM_CONSOLE_ALLOW_ANSI_COLOR_REDIRECTION: true
   TERM: xterm
