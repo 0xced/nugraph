@@ -20,10 +20,10 @@ internal sealed class NuGetPackageResolver
 {
     private readonly ISettings _settings;
     private readonly ILogger _logger;
-    private readonly IList<PackageSource> _packageSources;
+    private readonly IReadOnlyList<PackageSource> _packageSources;
     private readonly SourceCacheContext _sourceCacheContext;
 
-    public NuGetPackageResolver(ISettings settings, ILogger logger, IList<PackageSource> packageSources, SourceCacheContext sourceCacheContext)
+    public NuGetPackageResolver(ISettings settings, ILogger logger, IReadOnlyList<PackageSource> packageSources, SourceCacheContext sourceCacheContext)
     {
         _settings = settings;
         _logger = logger;
@@ -72,7 +72,7 @@ internal sealed class NuGetPackageResolver
         throw new PackageNotFoundException(package, packageSources);
     }
 
-    private IList<PackageSource> GetPackageSources(PackageIdentity package)
+    private IReadOnlyList<PackageSource> GetPackageSources(PackageIdentity package)
     {
         var packageSourceMapping = PackageSourceMapping.GetPackageSourceMapping(_settings);
         if (packageSourceMapping.IsEnabled)

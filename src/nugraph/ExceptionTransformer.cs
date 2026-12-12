@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Linq;
 using Spectre.Console;
 using Spectre.Console.Cli;
 using Spectre.Console.Rendering;
@@ -28,8 +29,22 @@ public static class ExceptionTransformer
                 new Text(ex.RecoverySuggestion)
             )),
             // EX_NOINPUT -- An input file (not a system file) did not exist or was not readable. This could also include errors like “No message” to a mailer (if it cared to catch it).
-            PackageNotFoundException ex => (66, new Text(ex.Message, Color.Red)),
+            PackageNotFoundException ex => (66, Convert(ex)),
             _ => null,
         };
+    }
+
+    private static Rows Convert(PackageNotFoundException exception)
+    {
+        if (exception.Sources.Count == 1)
+        {
+            return new Rows(Markup.FromInterpolated(CultureInfo.InvariantCulture, $"Package [bold red]{exception.Package}[/] was not found in {exception.Sources[0]}"));
+        }
+
+        IRenderable[] header = [
+            Markup.FromInterpolated(CultureInfo.InvariantCulture, $"Package [bold red]{exception.Package}[/] was not found."),
+            new Text("The following sources were searched:"),
+        ];
+        return new Rows(header.Concat([.. exception.Sources.Select(e => Markup.FromInterpolated(CultureInfo.InvariantCulture, $" • [bold blue]{e.Name}[/] [[{e.Source}]]"))]));
     }
 }
